@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محلل أطياف رامان | معامل الفيزياء</title>
+<meta name="description" content="أداة في المتصفح تحوّل طيف رامان إلى مقادير فيزيائية لأي مادة (أشباه الموصلات والمواد الصلبة والكربون وغيرها): موضع كل قمة وعرضها ومساحتها مع أخطائها، وعمر الفونون، وانزياح القمم بين العينات، والإجهاد، والأنماط الجديدة، ومعامل الحرارة dω/dT، ودرجة الحرارة من نسبة ضد ستوكس.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@300;400&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#05264B;--indigo:#232762;--deep:#1D3C70;--steel:#4A73A6;--sky:#6192C3;--glow:#6CBADD;--mist:#DCE7F2;--haze:#EEF3F8;--paper:#F7F9FB;--white:#fff;--slate:#4B5B6E;--rule:#B9CADC;--warn:#8A4B00;--warnbg:#FFF6E8;
+--sans:"Tosh A","IBM Plex Sans Arabic","STIX Two Text",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--math:"STIX Two Text",serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule);padding-bottom:14px;margin-bottom:18px}
+header.top h1{font-size:clamp(22px,3.2vw,30px);line-height:1.3;margin:0 0 4px;font-weight:700;text-wrap:balance}
+header.top p{margin:0;color:var(--slate);max-width:46rem;text-wrap:pretty}
+.ver{font-family:var(--mono);font-size:12px;color:var(--steel)}
+.langbt{flex:none;border:1px solid var(--steel);background:var(--white);color:var(--ink);font:500 15px var(--sans);border-radius:6px;min-height:40px;padding:0 14px;cursor:pointer}
+h2{font-size:20px;margin:28px 0 10px;line-height:1.35}
+h3{font-size:17px;margin:18px 0 6px}
+.mono,.n{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.n{white-space:nowrap}
+i.v,.sym{font-family:var(--math);font-style:italic}
+button,.btn{font:500 15px var(--sans);border-radius:6px;min-height:42px;padding:0 16px;cursor:pointer;border:1px solid var(--deep);background:var(--deep);color:var(--white)}
+button.sec{background:var(--white);color:var(--deep);border-color:var(--rule)}
+button:focus-visible,select:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.drop{border:1.5px dashed var(--sky);background:var(--white);border-radius:8px;padding:18px;text-align:center;cursor:pointer}
+.drop.over{background:var(--haze);border-color:var(--deep)}
+.drop b{display:block;font-size:17px}
+.drop span{color:var(--slate);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.demo-note{font-size:13px;color:var(--warn)}
+label.f{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--slate)}
+select,input[type=text]{font:16px var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--rule);border-radius:6px;min-height:40px;padding:0 8px}
+input[type=number]{font-family:var(--mono);width:7.5em;direction:ltr}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px;background:var(--white);border:1px solid var(--mist);border-radius:8px;padding:12px}
+.opts label.f select,.opts label.f input{width:100%}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:40px}
+.chk input{width:20px;height:20px}
+.tw{overflow-x:auto;border:1px solid var(--mist);border-radius:8px;background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--mist);text-align:start;vertical-align:middle}
+th{background:var(--haze);font-weight:500;font-size:13px;color:var(--deep);white-space:nowrap}
+td.n,th.n{text-align:left}
+th.n{font-family:var(--sans);direction:inherit;white-space:normal}
+table.samples input[type=text]{width:12em}
+table.samples input[type=number]{width:6.5em}
+table.samples select{min-width:6.5em}
+.sw{display:inline-block;width:28px;height:0;border-top:3px solid;vertical-align:middle}
+.colsw{display:inline-block;width:34px;height:22px;border-radius:4px;border:1px solid var(--rule);vertical-align:middle}
+.x{background:none;border:0;color:var(--slate);font-size:20px;min-height:40px;min-width:40px;padding:0}
+.plotbox{background:var(--white);border:1px solid var(--mist);border-radius:8px;padding:8px;position:relative}
+.plotbox svg{display:block;width:100%;direction:ltr}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--white);font:12px/1.5 var(--mono);padding:6px 8px;border-radius:4px;direction:ltr;white-space:nowrap;z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--rule);margin-top:22px}
+.tabs button{background:none;color:var(--slate);border:0;border-bottom:3px solid transparent;border-radius:0;padding:0 12px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--deep)}
+.pane{padding-top:12px}
+.warn{background:var(--warnbg);border-inline-start:4px solid #C7861F;padding:8px 12px;border-radius:4px;margin:6px 0;font-size:14px}
+.ok{color:var(--deep)}
+.note{color:var(--slate);font-size:14px;max-width:48rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid2.wide{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+.card{background:var(--white);border:1px solid var(--mist);border-radius:8px;padding:12px}
+.big{font:400 21px var(--mono);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.big .n{white-space:normal}
+.eq{font-family:var(--math);direction:ltr;text-align:center;background:var(--white);border:1px solid var(--mist);border-radius:6px;padding:8px;margin:8px 0;overflow-x:auto;font-size:17px}
+ol.refs{direction:ltr;text-align:left;font-size:13.5px;padding-left:22px}
+ol.refs li{margin-bottom:6px}
+ol.refs a{color:var(--steel);word-break:break-all}
+.steps li{margin-bottom:4px}
+.empty{color:var(--slate);padding:24px;text-align:center;background:var(--white);border:1px dashed var(--rule);border-radius:8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding-top:10px;font-size:13px;color:var(--slate)}
+footer a{color:var(--steel)}
+.req{color:#A33}
+.lasbad select,.lasbad input{border-color:#C7861F;background:var(--warnbg)}
+.metric{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.metric .card h4{margin:0 0 2px;font-size:13px;font-weight:500;color:var(--slate)}
+.metric .card .src{font-size:12px;color:var(--steel)}
+.pm{color:var(--slate)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--slate);margin:6px 4px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.status{font-size:14px;color:var(--steel);min-height:1.7em}
+td.act input{width:20px;height:20px}
+tr.active td{background:#F3F8FC}
+.edit{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:10px}
+.edit input{width:8em}
+table.samples input.tk{width:4.5em;min-width:0}
+table.samples td:nth-child(3){white-space:nowrap}
+td select.shp{min-height:34px;font-size:14px}
+.sig{color:#0B6B3A;font-weight:500}
+.nsig{color:var(--slate)}
+.tplot svg{display:block;width:100%;direction:ltr}
+.tplot{background:var(--white);border:1px solid var(--mist);border-radius:8px;padding:8px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--haze);border:1px solid var(--mist);border-radius:14px;padding:2px 10px;font-size:13px}
+@media (max-width:720px){.grid2,.grid2.wide{grid-template-columns:1fr}header.top{flex-direction:column-reverse}}
+@media (max-width:640px),(pointer:coarse){button,select,input[type=text],.langbt{min-height:44px}.x{min-width:44px}}
+@media print{.noprint,.tabs,.drop,.toolbar,.langbt{display:none!important}.pane[hidden]{display:block!important}body{background:#fff}.wrap{max-width:none;padding:0}.plotbox,.card,.tw{border-color:#ccc}h2{break-after:avoid}table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div><h1 data-t="title"></h1><p data-t="lead"></p><div class="ver">PHY-LAB Raman v<span id="ver"></span></div></div>
+<button class="langbt noprint" id="lang" type="button">English</button>
+</header>
+
+<section class="noprint" aria-labelledby="h-in">
+<h2 id="h-in" data-t="h_in"></h2>
+<div class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-hint"><b data-t="drop_b"></b><span id="drop-hint" data-t="drop_s"></span></div>
+<input type="file" id="file" multiple accept=".csv,.txt,.asc,.dat,.prn,.tsv,.spc.txt" hidden>
+<div class="row"><button type="button" class="sec" id="demo1" data-t="demo1"></button><button type="button" class="sec" id="demo2" data-t="demo2"></button><button type="button" class="sec" id="demo3" data-t="demo3"></button><button type="button" class="sec" id="clear" data-t="clear"></button><span class="demo-note" id="demonote" hidden data-t="demo_note"></span></div>
+<div id="readlog" class="note"></div>
+</section>
+
+<section id="main" hidden>
+<h2 class="noprint" data-t="h_opts"></h2>
+<div class="opts noprint">
+<label class="f"><span data-t="o_preset"></span><select id="o_preset"><option value="generic" data-t="m_generic"></option><option value="si" data-t="m_si"></option><option value="ge" data-t="m_ge"></option><option value="gaas">GaAs</option><option value="gan" data-t="m_gan"></option><option value="sic">4H-SiC</option><option value="sic6h">6H-SiC</option><option value="sic3c">3C-SiC</option><option value="zno">ZnO</option><option value="diamond" data-t="m_diamond"></option><option value="mos2">MoS₂</option><option value="graphene" data-t="m_graphene"></option></select></label>
+<label class="f"><span data-t="o_shape"></span><select id="o_shape"><option value="auto" data-t="o_auto"></option><option value="L" data-t="sh_L"></option><option value="V" data-t="sh_V"></option><option value="G" data-t="sh_G"></option></select></label>
+<label class="f"><span data-t="o_instr"></span><input dir="ltr" type="text" autocomplete="off" id="o_instr" inputmode="decimal"></label>
+<label class="f"><span data-t="o_skew"></span><select id="o_skew"><option value="off" data-t="sk_off"></option><option value="ref" data-t="sk_ref"></option><option value="each" data-t="sk_each"></option><option value="man" data-t="sk_man"></option></select></label>
+<label class="f" id="skewbox" hidden><span data-t="o_skew_v"></span><input dir="ltr" type="text" autocomplete="off" id="o_skew_v" inputmode="decimal"></label>
+<label class="f"><span data-t="o_laser"></span><select id="o_laser"><option value="" data-t="o_laser_none"></option><option value="325">&#x200E;325 nm</option><option value="457.9">&#x200E;457.9 nm</option><option value="488">&#x200E;488 nm</option><option value="514.5">&#x200E;514.5 nm</option><option value="532">&#x200E;532 nm</option><option value="633">&#x200E;633 nm</option><option value="785">&#x200E;785 nm</option><option value="other" data-t="o_other"></option></select></label>
+<label class="f" id="lasotherbox" hidden><span data-t="o_laser_nm"></span><input dir="ltr" type="text" autocomplete="off" id="o_laser_other" inputmode="decimal"></label>
+<label class="f"><span data-t="o_wmin"></span><input dir="ltr" type="text" autocomplete="off" id="o_wmin" inputmode="decimal" placeholder="60"></label>
+<label class="f"><span data-t="o_baseL"></span><input dir="ltr" type="text" autocomplete="off" id="o_baseL" inputmode="decimal" placeholder="auto"></label>
+<label class="f"><span data-t="o_si"></span><input dir="ltr" type="text" autocomplete="off" id="o_si" inputmode="decimal" placeholder="520.7"></label>
+<label class="f"><span data-t="o_K"></span><input dir="ltr" type="text" autocomplete="off" id="o_K" inputmode="decimal"></label>
+<label class="f"><span data-t="o_w0"></span><input dir="ltr" type="text" autocomplete="off" id="o_w0" inputmode="decimal"></label>
+<label class="f"><span data-t="o_cal"></span><input dir="ltr" type="text" autocomplete="off" id="o_cal" inputmode="decimal" placeholder="0"></label>
+<label class="f"><span data-t="o_asn"></span><select id="o_asn"><option value="3" data-t="o_asn3"></option><option value="4" data-t="o_asn4"></option></select></label>
+<label class="f" id="ybox" hidden><span data-t="o_y"></span><input dir="ltr" type="text" autocomplete="off" id="o_y" inputmode="decimal" placeholder="1"></label>
+<label class="chk" id="fanobox" hidden><input type="checkbox" id="o_fano"><span data-t="o_fano"></span></label>
+<label class="chk"><input type="checkbox" id="o_base" checked><span data-t="o_base"></span></label>
+</div>
+<div class="status" id="status" role="status"></div>
+
+<h2 data-t="h_samples"></h2>
+<div class="tw"><table class="samples" id="samples"></table></div>
+
+<h2 data-t="h_plot"></h2>
+<div class="opts noprint" style="margin-bottom:10px">
+<label class="f"><span data-t="o_view"></span><select id="o_view"><option value="fit" data-t="v_fit"></option><option value="raw" data-t="v_raw"></option></select></label>
+<label class="f"><span data-t="o_from"></span><input dir="ltr" type="text" autocomplete="off" id="o_from" inputmode="decimal"></label>
+<label class="f"><span data-t="o_to"></span><input dir="ltr" type="text" autocomplete="off" id="o_to" inputmode="decimal"></label>
+</div>
+<div class="plotbox" id="plotbox"><svg id="plot" role="img"></svg><div class="tip" id="tip" hidden></div><div class="legend" id="legend"></div></div>
+<div class="toolbar noprint"><button type="button" class="sec" id="png" data-t="png"></button><button type="button" class="sec" id="svgdl" data-t="svgdl"></button><button type="button" class="sec" id="csv1" data-t="csv1"></button><button type="button" class="sec" id="csv2" data-t="csv2"></button><button type="button" class="sec" id="csv3" data-t="csv3"></button><button type="button" id="print" data-t="print"></button></div>
+
+<div class="tabs noprint" role="tablist" id="tabs">
+<button role="tab" aria-selected="true" data-p="p_res" data-t="t_res"></button>
+<button role="tab" aria-selected="false" data-p="p_cmp" data-t="t_cmp"></button>
+<button role="tab" aria-selected="false" data-p="p_temp" data-t="t_temp"></button>
+<button role="tab" aria-selected="false" data-p="p_warn" data-t="t_warn"></button>
+<button role="tab" aria-selected="false" data-p="p_method" data-t="t_method"></button>
+</div>
+<div class="pane" id="p_res" role="tabpanel"></div>
+<div class="pane" id="p_cmp" role="tabpanel" hidden></div>
+<div class="pane" id="p_temp" role="tabpanel" hidden></div>
+<div class="pane" id="p_warn" role="tabpanel" hidden></div>
+<div class="pane" id="p_method" role="tabpanel" hidden></div>
+</section>
+
+<footer><span data-t="foot"></span> <a href="https://phy-lab.com" target="_blank" rel="noopener">phy-lab.com</a></footer>
+</div>
+<script>/*{{CORE}}*/</script>
+<script>/*{{APP}}*/</script>
+</body>
+</html>

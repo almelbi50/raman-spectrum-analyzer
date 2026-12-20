@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Raman Spectrum Analyzer"
+abstract: >-
+  Browser tool for Raman spectra: baseline, Lorentzian/Gaussian/Voigt/Fano fits with robust standard errors, phonon lifetime, shift, stress and temperature analysis.
+type: software
+license: MIT
+version: "2.1.0"
+date-released: "2026-11-29"
+authors:
+  - given-names: "Mohammd"
+    family-names: "Almelbi"
+  - name: "phy-lab.com"
+    website: "https://phy-lab.com"
+repository-code: "https://github.com/almelbi50/raman-spectrum-analyzer"
+url: "https://phy-lab.com"
+keywords:
+  - Raman spectroscopy
+  - peak fitting
+  - Voigt
+  - Fano
+  - semiconductors
+  - phonon lifetime
